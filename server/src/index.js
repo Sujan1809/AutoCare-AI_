@@ -349,6 +349,10 @@ app.post('/api/assistant/chat', authMiddleware, async (req, res) => {
   res.json(result);
 });
 
-app.listen(PORT, () => {
-  console.log(`AutoCare AI Backend running on http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`AutoCare AI Backend running on http://localhost:${PORT}`);
+  });
+}
+
+export default app;

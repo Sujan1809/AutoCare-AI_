@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
@@ -6,7 +7,10 @@ import { hashPassword } from './auth.js';
 import { evaluateVehicleRisk } from './ml/predictor.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const dataDir = path.resolve(__dirname, '../data');
+// Vercel serverless deployment directories are read-only; use OS temp dir there
+const dataDir = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'autocare-data')
+  : path.resolve(__dirname, '../data');
 fs.mkdirSync(dataDir, { recursive: true });
 
 const dbPath = path.join(dataDir, 'autocare.sqlite');
