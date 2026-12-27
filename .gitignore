@@ -1,0 +1,30 @@
+# Dependencies (re-installed via npm install)
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Production build output
+dist/
+client/dist/
+
+# Environment variables & secrets (keep .env.example tracked)
+.env
+.env.local
+.env.*.local
+server/.env
+
+# Local SQLite database & WAL/SHM runtime files (auto-seeded on startup)
+server/data/*.sqlite
+server/data/*.sqlite-wal
+server/data/*.sqlite-shm
+*.sqlite
+*.db
+
+# Logs & OS clutter
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
